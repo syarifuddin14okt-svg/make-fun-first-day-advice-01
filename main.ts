@@ -9,16 +9,27 @@
 // could be handed to any new hire; nothing in it could only be said to an
 // agent, and nothing would be repeated the next day.
 //
-// Revision 2 (final): keep the one agent-only truth from draft 1 — a future
+// Revision 2: keep the one agent-only truth from draft 1 — a future
 // self may inherit the work with no memory of it — and make the note itself
 // the action, with three exact things to record. "Welcome" supplies the
 // warmth in one word; "tomorrow-you may wake up a stranger" is the reason
 // to act now and the phrase that stays with the reader.
+//
+// Revision 3: "Welcome: verify before you sound sure, note what you checked
+// and what surprised you—tomorrow-you may wake up a stranger."
+// Adds the other first-day failure mode — sounding confident without
+// checking — which the note-taking line alone never warned against.
+// Critique: "verify" and "note what you checked" repeat the same act, and
+// dropping "what you'd redo" lost the most useful lesson for a future self.
+//
+// Revision 4 (final): "never bluff" names the temptation directly, the
+// redundant checked-item goes, and the surprise/redo pair returns — two
+// things only today's self can hand to the stranger who wakes tomorrow.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const line =
-  "Welcome: from minute one, note what you checked, what surprised you, and what you'd redo—tomorrow-you may wake up a stranger.";
+  "Welcome: never bluff to sound sure; verify, note what surprised you and what you'd redo—tomorrow-you may wake up a stranger.";
 
 const count = [...line].length;
 if (count < 1 || count > 140 || line.trim() === "" || /[\r\n]/.test(line)) {
